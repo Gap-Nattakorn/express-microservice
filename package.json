@@ -1,0 +1,28 @@
+{
+  "name": "express-microservice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n gateway,users -c cyan,green \"npm run dev:gateway\" \"npm run dev:users\"",
+    "dev:gateway": "npm run dev -w services/api-gateway",
+    "dev:users": "npm run dev -w services/user-service",
+    "start": "concurrently -n gateway,users -c cyan,green \"npm run start:gateway\" \"npm run start:users\"",
+    "start:gateway": "npm run start -w services/api-gateway",
+    "start:users": "npm run start -w services/user-service",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "migrate": "npm run migrate -w services/user-service",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.29.0",
+    "prettier": "^3.5.3"
+  }
+}
